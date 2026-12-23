@@ -1,0 +1,27 @@
+// Browsers have no files. The team's code reads its models with std::ifstream; this small stand-in gives it
+// the bytes that the page loaded, so engine/*.cpp compiles unchanged.
+#pragma once
+#include <cstring>
+#include <ios>
+#include <istream>
+#include <map>
+#include <streambuf>
+#include <string>
+#include <vector>
+namespace makruk_web { std::map<std::string, std::vector<char>>& files(); }
+namespace std {
+class web_ifstream : public istream {
+    struct Buf : streambuf { void set(char* p, size_t n) { setg(p, p, p + n); }
+        pos_type seekoff(off_type o, ios_base::seekdir d, ios_base::openmode) override { char* b = d == ios_base::beg ? eback() : d == ios_base::cur ? gptr() : egptr(); if (b + o < eback() || b + o > egptr()) return pos_type(off_type(-1)); setg(eback(), b + o, egptr()); return gptr() - eback(); }
+        pos_type seekpos(pos_type p, ios_base::openmode m) override { return seekoff(off_type(p), ios_base::beg, m); } } buf_;
+    bool open_ = false;
+public:
+    web_ifstream(const string& path, ios_base::openmode = ios_base::in) : istream(nullptr) {
+        auto it = makruk_web::files().find(path);
+        if (it == makruk_web::files().end()) { setstate(ios_base::failbit); return; }
+        buf_.set(it->second.data(), it->second.size()); rdbuf(&buf_); clear(); open_ = true;
+    }
+    bool is_open() const { return open_; }
+};
+}
+#define ifstream web_ifstream
