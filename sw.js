@@ -1,5 +1,5 @@
 // Keeps the app working offline. Raise VERSION after changing any file.
-const VERSION = 'makruk-3';
+const VERSION = 'makruk-5';
 const FILES = [
   "./",
   "index.html",
@@ -19,6 +19,9 @@ const FILES = [
   "img/icon-512.png",
   "img/wood.webp",
   "js/app.js",
+  "js/logic.js",
+  "js/pieces.js",
+  "js/sample.js",
   "js/engine-wasm.js",
   "js/team.js",
   "js/view.js",

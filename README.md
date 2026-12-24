@@ -39,7 +39,7 @@ pip install ziglang
 python3 bridge/build.py path/to/thai-chess-main
 ```
 
-แล้วเพิ่มเลข VERSION ใน sw.js คำสั่งนี้คอมไพล์ engine/*.cpp กับ models/makruk.nnue ของทีมโดยไม่แก้ไฟล์ในโปรเจกต์
+แล้วเพิ่มเลข VERSION ใน sw.js และรัน `node tests/make_fixtures.mjs path/to/thai-chess-main` เพื่อสร้างค่าที่คาดหวังใหม่ก่อนรันเทส คำสั่งแรกคอมไพล์ engine/*.cpp กับ models/makruk.nnue ของทีมโดยไม่แก้ไฟล์ในโปรเจกต์
 
 ## ไฟล์
 
@@ -49,7 +49,10 @@ python3 bridge/build.py path/to/thai-chess-main
 | bridge/engine_api.cpp | ตัวเชื่อมให้หน้าเว็บเรียก Board และ Engine ของทีม |
 | bridge/compat/fstream | ให้โค้ดของทีมอ่านไฟล์โมเดลในเบราว์เซอร์ได้ |
 | js/team.js, js/worker.js | ฝั่งหน้าเว็บของตัวเชื่อม |
-| js/app.js, js/view.js | หน้าจอ การนำเข้า การให้คะแนนตาเดิน การเก็บเกม |
+| js/logic.js | อ่านบันทึก เล่นเกมตามบันทึก ให้คะแนนตาเดิน |
+| js/app.js | หน้าจอและสถานะ ทุกหน้าใช้ตาปัจจุบันตัวเดียวกัน (`st.i`) และเปลี่ยนผ่าน `goto()` เท่านั้น |
+| js/view.js, js/pieces.js, js/sample.js | ตัววาดหน้าจอ รูปหมาก เกมตัวอย่าง |
+| tests/ | เทสเคส ผลอยู่ใน tests/TESTCASES.md |
 
 เอนจินที่ใช้: Eval C (NNUE) กับ Alpha-Beta
 
